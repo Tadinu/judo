@@ -25,15 +25,15 @@ cs.store(name="leap_rh", node=ArmHandPoseFabricConfig)
 
 cfg_name = "leap_rh"
 
-fabric_cfg = None
+fabrics_cfg = None
 
 
 @hydra.main(version_base=None, config_path=FABRICS_CONFIGS_DIR, config_name=cfg_name)
 def gb_fetch_fabric_config(cfg: DictConfig) -> None:
-    global fabric_cfg
-    fabric_cfg = OmegaConf.to_object(cfg)
-    assert isinstance(fabric_cfg, ArmHandPoseFabricConfig)
-    # print(OmegaConf.to_yaml(fabric_cfg))
+    global fabrics_cfg
+    fabrics_cfg = OmegaConf.to_object(cfg)
+    assert isinstance(fabrics_cfg, ArmHandPoseFabricConfig)
+    # print(OmegaConf.to_yaml(fabrics_cfg))
 
 
 gb_fetch_fabric_config()
@@ -72,7 +72,7 @@ class LeapObjectRotateApp(MPCApp):
     def __init__(self,
                  task_registration_cfg: Optional[DictConfig] = None,
                  optimizer_registration_cfg: Optional[DictConfig] = None,
-                 fabric_cfg: Optional[ArmHandPoseFabricConfig] = None) -> None:
+                 fabrics_cfg: Optional[ArmHandPoseFabricConfig] = None) -> None:
         cfg = LeapObjectRotateConfig()
         super().__init__(task_name=cfg.task_name,
                          optimizer_name=list(optimizer_registration_cfg.keys())[0],
@@ -80,7 +80,7 @@ class LeapObjectRotateApp(MPCApp):
                          wp_kernel_set_joint_targets=wp_kernel_set_leap_joint_targets,
                          task_registration_cfg=task_registration_cfg,
                          optimizer_registration_cfg=optimizer_registration_cfg,
-                         fabric_cfg=fabric_cfg)
+                         fabrics_cfg=fabrics_cfg)
 
 
 task_reg_cfg = optimizer_reg_cfg = None
@@ -108,5 +108,5 @@ if __name__ == "__main__":
     fetch_cfgs()
     app = LeapObjectRotateApp(task_registration_cfg=task_reg_cfg,
                               optimizer_registration_cfg=optimizer_reg_cfg,
-                              fabric_cfg=fabric_cfg)
+                              fabrics_cfg=fabrics_cfg)
     app.spin()

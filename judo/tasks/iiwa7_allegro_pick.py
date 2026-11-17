@@ -85,7 +85,7 @@ class IIWA7AllegroPick(Task[IIWA7AllegroPickConfig]):
                                      arm_hand_class=IIWA7AllegroBiotac,
                                      arm_xml=ARM_XML_PATH,
                                      hand_xml=HAND_XML_PATH,
-                                     fabric_cfg=None)
+                                     fabrics_cfg=None)
         return env.construct_main_spec(meshdir=env.meshdir, texturedir=env.texturedir)
 
     def reward(self,

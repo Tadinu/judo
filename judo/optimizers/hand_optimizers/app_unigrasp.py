@@ -53,28 +53,28 @@ FABRICS_CONFIGS_DIR = f"{PACKAGE_ROOT}/configs/fabrics"
 cs = ConfigStore.instance()
 cs.store(name="panda_leap_mujoco", node=ArmHandPoseFabricConfig)
 
-panda_leap_fabric_cfg_name = "panda_leap_mujoco"
-panda_leap_fabric_cfg = None
+panda_leap_fabrics_cfg_name = "panda_leap_mujoco"
+panda_leap_fabrics_cfg = None
 
 
-@hydra.main(version_base=None, config_path=FABRICS_CONFIGS_DIR, config_name=panda_leap_fabric_cfg_name)
-def fetch_fabric_cfg(cfg: DictConfig) -> None:
-    global panda_leap_fabric_cfg
-    panda_leap_fabric_cfg = OmegaConf.to_object(cfg)
-    assert isinstance(panda_leap_fabric_cfg, ArmHandPoseFabricConfig)
-    # print(OmegaConf.to_yaml(panda_leap_fabric_cfg))
+@hydra.main(version_base=None, config_path=FABRICS_CONFIGS_DIR, config_name=panda_leap_fabrics_cfg_name)
+def fetch_fabrics_cfg(cfg: DictConfig) -> None:
+    global panda_leap_fabrics_cfg
+    panda_leap_fabrics_cfg = OmegaConf.to_object(cfg)
+    assert isinstance(panda_leap_fabrics_cfg, ArmHandPoseFabricConfig)
+    # print(OmegaConf.to_yaml(panda_leap_fabrics_cfg))
 
 
 class UniGraspApp(MPCApp):
     def __init__(self, task_name: str,
                  sim_backend_type: BackendType,
                  wp_kernel_set_joint_targets: Optional[Callable] = None,
-                 fabric_cfg: Optional[ArmHandPoseFabricConfig] = None,
+                 fabrics_cfg: Optional[ArmHandPoseFabricConfig] = None,
                  headless: bool = False) -> None:
         super().__init__(task_name, optimizer_name="UniGrasp", sim_backend_type=sim_backend_type,
                          robot_class=PANDA_LEAP,
                          wp_kernel_set_joint_targets=wp_kernel_set_joint_targets,
-                         fabric_cfg=fabric_cfg,
+                         fabrics_cfg=fabrics_cfg,
                          kinematics_mode=False,
                          headless=headless)
         """Initialize the simulation node."""
@@ -95,13 +95,13 @@ class UniGraspApp(MPCApp):
 def run_app(headless: bool) -> None:
     # NOTE: ["panda_leap_pick"] -> Key to [PandaLeapPickConfig], of which [mj_compose_spec()] loads XML -> mj_model
     app = UniGraspApp(task_name="panda_leap_pick", sim_backend_type=BackendType.MUJOCO,
-                      fabric_cfg=panda_leap_fabric_cfg,
+                      fabrics_cfg=panda_leap_fabrics_cfg,
                       headless=headless)
     app.spin()
 
 
 if __name__ == "__main__":
-    fetch_fabric_cfg()
+    fetch_fabrics_cfg()
     app_headless = False
     if app_headless:
         with Xvfb(width=1920, height=1080) as xvfb:

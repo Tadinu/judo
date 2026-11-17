@@ -24,7 +24,7 @@ from mjmanip.mj_utils import (mj_model_joints_qids, mj_model_actuators_id_list,
                               mj_scene_draw_spheres, mj_scene_draw_arrow)
 from mjmanip.robot.arm_hand import ArmHand
 from mjmanip.robot.arm_hand_diffik import ArmHandDiffIK
-from mjmanip.robot.arm_hand_fabrics import ArmHandWithFabricsEnv
+from mjmanip.robot.arm_hand_fabrics import ArmHandFabricsEnv
 from mjmanip.control.fabrics.fabrics_controller import FabricsController
 from mjmanip.control.fabrics.fabrics.arm_hand_pose_fabric import ArmHandPoseFabricConfig
 
@@ -57,7 +57,7 @@ class MPCApp:
                  wp_kernel_set_joint_targets: Optional[Callable] = None,
                  task_registration_cfg: Optional[DictConfig] = None,
                  optimizer_registration_cfg: Optional[DictConfig] = None,
-                 fabric_cfg: Optional[ArmHandPoseFabricConfig] = None,
+                 fabrics_cfg: Optional[ArmHandPoseFabricConfig] = None,
                  kinematics_mode: bool = False,
                  headless: bool = False,
                  device: str = torch.get_default_device()) -> None:
@@ -90,17 +90,17 @@ class MPCApp:
                                         task_registration_cfg=task_registration_cfg)
 
         # 2- Fabrics computation agent
-        self.fabric_cfg = fabric_cfg
-        if fabric_cfg and FABRICS_MPC_TYPE:
+        self.fabrics_cfg = fabrics_cfg
+        if fabrics_cfg and FABRICS_MPC_TYPE:
             self.sim.fabrics_agent = FabricsAgent(self.sim.task.mj_sim_model, self.sim.task.mj_data,
-                                                  fabric_cfg, num_rollout_worlds=1, num_fabrics_steps=1)
+                                                  fabrics_cfg, num_rollout_worlds=1, fabrics_steps_num=1)
             self.sim.task.fabrics_agent = FabricsAgent(self.sim.task.mj_model, self.sim.task.mj_data,
-                                                       fabric_cfg, num_rollout_worlds=num_rollouts,
-                                                       num_fabrics_steps=100)
+                                                       fabrics_cfg, num_rollout_worlds=num_rollouts,
+                                                       fabrics_steps_num=100)
             self.sim.task.map_controls = self.sim.task.fabrics_agent.hand_pca_to_q \
                 if FabricsAgent.USE_PCA_HAND_GRASP else self.sim.task.fabrics_agent.fabrics_plan
-            print("FABRICS SUBSTEPS: Task Rollout", self.sim.task.fabrics_agent.num_fabrics_steps,
-                  "Sim", self.sim.fabrics_agent.num_fabrics_steps)
+            print("FABRICS SUBSTEPS: Task Rollout", self.sim.task.fabrics_agent.fabrics_steps_num,
+                  "Sim", self.sim.fabrics_agent.fabrics_steps_num)
 
         # 3- Controllers
         # NOTE: Controller uses task's nu to initiate its mpc-algo/optimizer so must be after fabrics_agent,
@@ -202,8 +202,8 @@ class MPCApp:
 
                 # IK controllers
                 self.diff_ik: ArmHandDiffIK = None
-                self.fabrics_env_class: type[ArmHandWithFabricsEnv] = None
-                self.fabrics_env: ArmHandWithFabricsEnv = None
+                self.fabrics_env_class: type[ArmHandFabricsEnv] = None
+                self.fabrics_env: ArmHandFabricsEnv = None
                 self.fabrics_robot_class: type[ArmHand] = None
                 self.fabrics_robot: ArmHand = None
                 self.fabrics_arm_xml: str = ""
@@ -265,7 +265,7 @@ class MPCApp:
                                                       arm_xml=self.fabrics_arm_xml,
                                                       hand_xml=self.fabrics_hand_xml,
                                                       use_finger_fabrics=self.robot_class.FINGERS_IK_ENABLED,
-                                                      fabric_cfg=self.fabric_cfg)
+                                                      fabrics_cfg=self.fabrics_cfg)
             self.fabrics_env.init()
             self.fabrics_robot = self.fabrics_env.robots_system
             self.fabrics_controller = self.fabrics_env.fabrics_controller
@@ -291,7 +291,7 @@ class MPCApp:
     def mj_spin(self):
         main_model = self.sim.task.mj_sim_model
         main_data = self.sim.task.mj_data
-        num_steps = int(self.sim.task.fabrics_agent.num_fabrics_steps / 3) if self.sim.task.fabrics_agent else 1
+        num_steps = int(self.sim.task.fabrics_agent.fabrics_steps_num / 3) if self.sim.task.fabrics_agent else 1
         rate = RateLimiter(frequency=1 / main_model.opt.timestep, warn=False)
         with mj.viewer.launch_passive(model=main_model, data=main_data, show_left_ui=False,
                                       show_right_ui=False) as mj_viewer:

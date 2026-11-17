@@ -50,7 +50,7 @@ class TaskConfig:
     nt_total_body_q_size: int = 0
     nt_total_body_qd_size: int = 0
     nt_total_body_f_size: int = 0
-    fabric_env_world_file_name: Optional[str] = str()
+    fabrics_env_world_file_name: Optional[str] = str()
 
     def sim_backend_type(self) -> BackendType:
         return BackendType[self.sim_backend]
@@ -431,5 +431,5 @@ class Task(ABC, Generic[ConfigT]):
         """
         return self.mj_model.nq + self.mj_model.jnt_dofadr[self.mj_model.joint(joint_name).id]
 
-    def init_fabrics(self, fabric_cfg: ArmHandPoseFabricConfig) -> None:
+    def init_fabrics(self, fabrics_cfg: ArmHandPoseFabricConfig) -> None:
         pass

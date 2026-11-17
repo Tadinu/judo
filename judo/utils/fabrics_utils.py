@@ -104,30 +104,30 @@ class FabricsAgent:
     FINGER_FABRIC_CONTROL_FRAMES = LEAP_FABRIC_FINGER_CONTROL_FRAME_NAMES
 
     def __init__(self, sim_model: mj.MjModel, sim_data: mj.MjData,
-                 fabric_cfg: ArmHandPoseFabricConfig,
+                 fabrics_cfg: ArmHandPoseFabricConfig,
                  num_rollout_worlds: int = 1,
-                 num_fabrics_steps: int = 1):
+                 fabrics_steps_num: int = 1):
         self.mj_model = sim_model
         self.mj_data = sim_data
         self.num_rollout_worlds = num_rollout_worlds
-        self.num_fabrics_steps = 1 if self.USE_PCA_HAND_GRASP else num_fabrics_steps
-        self.fabric_cfg = fabric_cfg
-        self.init_fabrics(fabric_cfg)
+        self.fabrics_steps_num = 1 if self.USE_PCA_HAND_GRASP else fabrics_steps_num
+        self.fabrics_cfg = fabrics_cfg
+        self.init_fabrics(fabrics_cfg)
         self.optimal_target_traces: list[np.ndarray] = []
         self.is_for_rollout = (num_rollout_worlds > 1)
 
-    def init_fabrics(self, fabric_cfg: ArmHandPoseFabricConfig) -> None:
+    def init_fabrics(self, fabrics_cfg: ArmHandPoseFabricConfig) -> None:
         LeapWithFabricsEnv.FINGER_FABRIC_CONTROL_FRAMES = ["if_ds_fabric2", "mf_ds_fabric2",
                                                            "rf_ds_fabric2", "th_ds_fabric2"]
         self.fabrics_env = LeapWithFabricsEnv(arm_hand_class=LeapWithFabrics,
                                               world_scene_xml=DEFAULT_SCENE_XML_PATH,
                                               arm_xml=HAND_XML_PATH,
                                               hand_xml=None,
-                                              fabric_cfg=fabric_cfg,
+                                              fabrics_cfg=fabrics_cfg,
                                               use_finger_fabrics=self.USE_FINGER_EE_MULTI_TASK_SPACES or
                                                                  self.USE_FINGER_EE_SINGLE_TASK_SPACE,
                                               use_cuda_graph=True,
-                                              num_fabrics_steps=self.num_fabrics_steps,
+                                              fabrics_steps_num=self.fabrics_steps_num,
                                               batch_size=self.num_rollout_worlds)
         self.fabrics_env.init()
         self.fabrics_world = self.fabrics_env.world
