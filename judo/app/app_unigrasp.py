@@ -15,12 +15,7 @@ torch.set_default_dtype(torch.float32)
 from xvfbwrapper import Xvfb
 
 # mjmanip
-from mjmanip.robot.arm_hand import ArmHandDiffIK
-from mjmanip.mj_utils import (mj_model_joints_qids, mj_model_actuators_id_list, mj_data_move_mocap, mj_scene_clear,
-                              mj_scene_draw_spheres, \
-                              mj_data_mocap_pose)
 from mjmanip.control.fabrics.fabrics.arm_hand_pose_fabric import ArmHandPoseFabricConfig
-from mjmanip.control.fabrics.fabrics_controller import FabricsController
 from mjmanip.robot.panda_leap_fabrics import (ARM_XML_PATH as PANDA_LEAP_FABRICS_ARM_XML_PATH,
                                               HAND_XML_PATH as PANDA_LEAP_FABRICS_HAND_XML_PATH, \
                                               PandaLeapWithFabricsEnv, PandaLeapWithFabrics)

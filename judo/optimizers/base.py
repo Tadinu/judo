@@ -73,7 +73,7 @@ class Optimizer(ABC, Generic[OptimizerConfigT]):
         """
         return False
 
-    @abstractmethod
+    
     def sample_control_knots(self, nominal_knots: torch.Tensor) -> torch.Tensor:
         """Samples control knots given a nominal control input.
 
@@ -84,7 +84,7 @@ class Optimizer(ABC, Generic[OptimizerConfigT]):
             sampled_knots: The sampled control input. Shape=(num_rollouts, num_nodes, nu).
         """
 
-    @abstractmethod
+    
     def update_nominal_knots(self, sampled_knots: torch.Tensor, rewards: torch.Tensor) -> torch.Tensor:
         """Update the nominal control knots based on the sampled controls and rewards.
 

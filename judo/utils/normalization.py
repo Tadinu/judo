@@ -54,7 +54,7 @@ class Normalizer(ABC):
         """
         self.dim = dim
 
-    @abstractmethod
+    
     def normalize(self, x: torch.Tensor) -> torch.Tensor:
         """Normalize the data.
 
@@ -63,7 +63,7 @@ class Normalizer(ABC):
         """
         raise NotImplementedError
 
-    @abstractmethod
+    
     def denormalize(self, x: torch.Tensor) -> torch.Tensor:
         """Denormalize the data.
 

@@ -254,7 +254,7 @@ class Task(ABC, Generic[ConfigT]):
     def sensor_value(self, sensors_data: np.ndarray, sensor_idx: int, sensor_dim: int) -> np.ndarray | torch.Tensor:
         return sensors_data[..., sensor_idx:sensor_idx + sensor_dim]
 
-    @abstractmethod
+    
     def reward(self,
                states: np.ndarray,
                sensors: np.ndarray,
@@ -275,7 +275,7 @@ class Task(ABC, Generic[ConfigT]):
             rewards: The reward for each rollout. Shape=(num_rollouts,).
         """
 
-    @abstractmethod
+    
     def reward_torch(self,
                      states: torch.Tensor,
                      sensors: torch.Tensor,

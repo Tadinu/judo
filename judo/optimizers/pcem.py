@@ -164,6 +164,7 @@ class PCEM(Optimizer[PCEMConfig]):
         Returns:
             sampled_knots: The sampled control input. Shape=(num_rollouts, num_nodes, nu).
         """
+        # Sample from a Gaussian distribution with smoothness-inducing covariance
         num_nodes, nu = nominal_knots.shape
         num_rollouts = self.num_rollouts
         cfg = self.config
@@ -173,16 +174,16 @@ class PCEM(Optimizer[PCEMConfig]):
         n_free = num_rollouts - int(cfg.include_nominal)
         half = n_free // 2
         n_extra = n_free - 2 * half  # 1 if an odd number of free samples (one unpaired draw)
-        noise = torch.randn(half + n_extra, num_nodes, nu, device=nominal_knots.device, dtype=nominal_knots.dtype)
-        corr = torch.einsum("ij,mjd->mid", self._L, noise) * std
+        white_noise = torch.randn(half + n_extra, num_nodes, nu, device=nominal_knots.device, dtype=nominal_knots.dtype)
+        corr_noise = torch.einsum("ij,mjd->mid", self._L, white_noise) * std
         if self.use_noise_ramp:
             # Non-cumulative per-node ramp (judo's CEM applies it to sigma, which is re-fitted every step).
             noise_ramp = self.noise_ramp
             ramp = torch.linspace(noise_ramp / num_nodes, noise_ramp, num_nodes,
                                   device=nominal_knots.device, dtype=nominal_knots.dtype)[:, None]
-            corr = corr * ramp[None]
+            corr_noise = corr_noise * ramp[None]
 
-        eps_noise = torch.cat([corr[:half], -corr[:half], corr[half:]], dim=0)
+        eps_noise = torch.cat([corr_noise[:half], -corr_noise[:half], corr_noise[half:]], dim=0)
         if cfg.include_nominal:
             eps_noise = torch.cat([torch.zeros_like(nominal_knots)[None], eps_noise], dim=0)
 
@@ -214,6 +215,7 @@ class PCEM(Optimizer[PCEMConfig]):
         smooth_w = cfg.smoothness_weight
 
         energy = -torch.nan_to_num(rewards.to(device=mean.device, dtype=dtype), nan=-1e6)
+        # Regularization term
         reg = torch.einsum("mtd,td->m", self._eps_noise, self._R @ mean)
         costs = energy + smooth_w * reg
 

@@ -20,7 +20,7 @@ if TYPE_CHECKING:
 # mjmanip
 from mjmanip import MJMANIP_DEVICE
 from mjmanip.robot.arm_hand import ArmHand
-from mjmanip.robot.multi_panda_nohands import MultiPandaNoHandsEnv, MultiPandaNoHands, ARM_SCENE_XML_PATH, ARM_XML_PATH
+from mjmanip.robot.panda_nohand_multi import MultiPandaNoHandsEnv, MultiPandaNoHands, ARM_SCENE_XML_PATH, ARM_XML_PATH
 
 # judo
 from judo import BackendType

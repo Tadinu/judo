@@ -27,6 +27,7 @@ from mjmanip.robot.arm_hand_diffik import ArmHandDiffIK
 from mjmanip.robot.arm_hand_fabrics import ArmHandFabricsEnv
 from mjmanip.control.fabrics.fabrics_controller import FabricsController
 from mjmanip.control.fabrics.fabrics.arm_hand_pose_fabric import ArmHandPoseFabricConfig
+from mjmanip.robot.robot_optimizer.hand_optimizer import HandOptimizer, HandOptimizerParams, HandParams, HandGrasp
 
 # judo
 from judo import BackendType
@@ -37,9 +38,6 @@ from judo.controller import MPController, make_controller
 from judo.utils.fabrics_utils import FabricsAgent, FABRICS_MPC_TYPE
 from judo.app.structs import SplineData
 from judo.app.utils import get_class_from_string
-
-# hand optimizer
-from judo.optimizers.hand_optimizers.hand_optimizer import HandOptimizer, HandOptimizerParams, HandParams, HandGrasp
 from judo.app.utils import set_seed
 
 RECORD_TIME = 300
@@ -252,7 +250,7 @@ class MPCApp:
         # NOTE: MjData is created here-in if needed in robot's configuration
         self.diff_ik = ArmHandDiffIK(self.mj_model, mj.MjData(self.mj_model), self.robot_class, self.qpos_home,
                                      main_ee_name=self.robot_class.hand_item_full_name(self.robot_class.HAND_BASE_NAME),
-                                     main_ee_obj_type='body')
+                                     main_ee_obj_type=mj.mjtObj.mjtOBJ_BODY)
         self.diff_ik.DT = self.mj_model.opt.timestep
         self.diff_ik.init()
 

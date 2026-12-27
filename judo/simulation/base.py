@@ -59,7 +59,7 @@ class Simulation(ABC):
         task.reset()
         return task
 
-    @abstractmethod
+    
     def step(self) -> None:
         """Step the simulation forward by one timestep."""
 
@@ -72,6 +72,6 @@ class Simulation(ABC):
         self.nominal_control_spline = control_spline
 
     @property
-    @abstractmethod
+    
     def timestep(self) -> float:
         """Timestep the simulation expects to run at."""

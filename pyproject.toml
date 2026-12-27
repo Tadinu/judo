@@ -16,11 +16,10 @@ authors = [
     { name = "Brandon Hung" },
 ]
 
-requires-python = ">=3.10"
+requires-python = ">=3.11"
 classifiers = [
     "Development Status :: 3 - Alpha",
     "Programming Language :: Python :: 3",
-    "Programming Language :: Python :: 3.10",
     "Programming Language :: Python :: 3.11",
     "Programming Language :: Python :: 3.12",
     "Programming Language :: Python :: 3.13",
@@ -29,14 +28,13 @@ classifiers = [
 ]
 
 dependencies = [
-    "dora-utils",  # dora + qol utils for writing nodes
     "xvfbwrapper",
     "mujoco",
     "numpy",
-    "pillow",  # for displaying app logo
+    "pillow", # for displaying app logo
     "pycparser",
-    "requests",  # for sharing GUI link
-    "rich",  # for displaying tables in benchmarking
+    "requests", # for sharing GUI link
+    "rich", # for displaying tables in benchmarking
     "scipy",
     "viser>=1.0.0",
     #"pytorch-kinematics @ git+https://github.com/Tadinu/pytorch_kinematics.git@mjcf"
@@ -95,14 +93,12 @@ stubPath = "typings"
 reportMissingImports = "warning"
 reportMissingTypeStubs = false
 reportPrivateImportUsage = false
-
-pythonVersion = "3.13"
 pythonPlatform = "Linux"
 
 [tool.ruff]
 line-length = 120
 respect-gitignore = false
-exclude=[
+exclude = [
     ".bzr",
     ".direnv",
     ".eggs",
@@ -135,40 +131,40 @@ exclude=[
 [tool.ruff.lint]
 pydocstyle.convention = "google"
 select = [
-    "ANN",  # annotations
-    "N",  # naming conventions
-    "D",  # docstrings
-    "B",  # flake8 bugbear
-    "E",  # pycodestyle errors
-    "F",  # Pyflakes rules
-    "I",  # isort formatting
-    "PLC",  # Pylint convention warnings
-    "PLE",  # Pylint errors
-    "PLR",  # Pylint refactor recommendations
-    "PLW",  # Pylint warnings
+    "ANN", # annotations
+    "N", # naming conventions
+    "D", # docstrings
+    "B", # flake8 bugbear
+    "E", # pycodestyle errors
+    "F", # Pyflakes rules
+    "I", # isort formatting
+    "PLC", # Pylint convention warnings
+    "PLE", # Pylint errors
+    "PLR", # Pylint refactor recommendations
+    "PLW", # Pylint warnings
 ]
 ignore = [
-    "ANN401",  # Dynamically typed expressions (typing.Any) are disallowed
-    "D100",  # missing docstring in public module
-    "D104",  # missing docstring in public package
-    "D203",  # blank line before class docstring
-    "D211",  # no blank line before class
-    "D212",  # multi-line docstring summary at first line
-    "D213",  # multi-line docstring summary at second line
-    "E741",  # Ambiguous variable name. (l, O, or I)
-    "E501",  # Line too long.
-    "E721",  # Do not compare types, use `isinstance()`.
-    "F722",  # Forward annotation false positive from jaxtyping. Should be caught by pyright.
-    "F821",  # Forward annotation false positive from jaxtyping. Should be caught by pyright.
-    "N803",  # Argument name should be lowercase
-    "N806",  # Variable <variable> in function should be lowercase
-    "N812",  # lowercase imported as non-lowercase
-    "N817",  # CamelCase imported as acronym
-    "PLR0911",  # Too many return statements
-    "PLR0912",  # Too many branches (conditional statements)
-    "PLR0913",  # Too many arguments in function definition
-    "PLR0915",  # Too many statements in function
-    "PLR2004",  # magic numbers
+    "ANN401", # Dynamically typed expressions (typing.Any) are disallowed
+    "D100", # missing docstring in public module
+    "D104", # missing docstring in public package
+    "D203", # blank line before class docstring
+    "D211", # no blank line before class
+    "D212", # multi-line docstring summary at first line
+    "D213", # multi-line docstring summary at second line
+    "E741", # Ambiguous variable name. (l, O, or I)
+    "E501", # Line too long.
+    "E721", # Do not compare types, use `isinstance()`.
+    "F722", # Forward annotation false positive from jaxtyping. Should be caught by pyright.
+    "F821", # Forward annotation false positive from jaxtyping. Should be caught by pyright.
+    "N803", # Argument name should be lowercase
+    "N806", # Variable <variable> in function should be lowercase
+    "N812", # lowercase imported as non-lowercase
+    "N817", # CamelCase imported as acronym
+    "PLR0911", # Too many return statements
+    "PLR0912", # Too many branches (conditional statements)
+    "PLR0913", # Too many arguments in function definition
+    "PLR0915", # Too many statements in function
+    "PLR2004", # magic numbers
 ]
 
 [tool.pixi.workspace]
